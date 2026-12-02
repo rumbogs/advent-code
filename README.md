@@ -2,6 +2,8 @@
 
 Advent of Code 2026 solutions in Python, written to sharpen idiomatic Python.
 
+All solutions are written by hand. An LLM reviews the code strictly as a tutor—guidance through questions only, no generated solution code.
+
 ## Run
 
 ```bash
