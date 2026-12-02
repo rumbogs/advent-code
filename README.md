@@ -13,3 +13,5 @@ uv run advent-code
 ## Structure
 
 - `src/advent_code/day<N>/` — solution and puzzle input for each day
+- `.agents/skills/aoc-python-tutor/` — Antigravity/Gemini skill enforcing Socratic, question-only Python reviews
+- `.agents/hooks.json` — `PreToolUse` hook that hard-blocks agent writes to `src/`
