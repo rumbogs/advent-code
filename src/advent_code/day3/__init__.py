@@ -1,3 +1,4 @@
+import itertools
 from pathlib import Path
 
 INPUT_PATH = Path(__file__).parent / "input.txt"
@@ -16,38 +17,23 @@ def count_squares(tree_map: list[str]) -> int:
     positions = get_tree_positions(tree_map)
     counter = 0
 
-    for row in range(len(tree_map)):
-        positions_in_row = sorted(pos for pos in positions if pos[0] == row)
-        position_count = len(positions_in_row)
+    for i, row in enumerate(tree_map):
+        positions_in_row = [(i, j) for j, char in enumerate(row) if char == "#"]
 
-        if position_count <= 1:
-            continue
+        for top_left_pos, top_right_pos in itertools.combinations(positions_in_row, 2):
+            square_length = top_right_pos[1] - top_left_pos[1]
 
-        top_left_index = 0
-        top_right_index = 1
+            bottom_left_exists = (
+                top_left_pos[0] + square_length,
+                top_left_pos[1],
+            ) in positions
+            bottom_right_exists = (
+                top_right_pos[0] + square_length,
+                top_right_pos[1],
+            ) in positions
 
-        while top_left_index < position_count - 1:
-            top_left_pos = positions_in_row[top_left_index]
-            while top_right_index < position_count:
-                top_right_pos = positions_in_row[top_right_index]
-
-                square_length = top_right_pos[1] - top_left_pos[1]
-
-                bottom_left_exists = (
-                    top_left_pos[0] + square_length,
-                    top_left_pos[1],
-                ) in positions
-                bottom_right_exists = (
-                    top_right_pos[0] + square_length,
-                    top_right_pos[1],
-                ) in positions
-
-                if bottom_left_exists and bottom_right_exists:
-                    counter += 1
-
-                top_right_index += 1
-            top_left_index += 1
-            top_right_index = top_left_index + 1
+            if bottom_left_exists and bottom_right_exists:
+                counter += 1
 
     return counter
 
