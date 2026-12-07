@@ -38,6 +38,26 @@ def count_squares(tree_map: list[str]) -> int:
     return counter
 
 
+def count_diagonal_squares(tree_map: list[str]) -> int:
+    positions = get_tree_positions(tree_map)
+    squares = set()
+
+    for a, b in itertools.combinations(positions, 2):
+        dr, dc = b[0] - a[0], b[1] - a[1]
+
+        for pr, pc in ((dc, -dr), (-dc, dr)):
+            bottom_left = (a[0] + pr, a[1] + pc)
+            bottom_right = (b[0] + pr, b[1] + pc)
+
+            if bottom_left in positions and bottom_right in positions:
+                squares.add(frozenset((a, b, bottom_left, bottom_right)))
+
+    return len(squares)
+
+
 def run() -> None:
     tree_map = INPUT_PATH.read_text(encoding="utf-8").strip()
     print(f"day3 part1 squares: {count_squares(tree_map.splitlines())}")
+    print(
+        f"day3 part2 diagonal squares: {count_diagonal_squares(tree_map.splitlines())}"
+    )
